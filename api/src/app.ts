@@ -29,13 +29,6 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.get("/api/me", protect, restrictTo("instructor"), (req, res) => {
-  res.json({
-    status: "ok",
-    message: "You are accessing a protected route, congratulations!",
-    user: req.user,
-  });
-});
 // 404 catcher middleware
 app.use((req, res, _next) => {
   res.status(404).json({

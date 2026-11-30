@@ -108,6 +108,22 @@ export const loginUser = async (
   }
 };
 
+export const logoutUser = (req: Request, res: Response, next: NextFunction) => {
+  try {
+    //destroy cookie...
+
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    });
+
+    return res.status(200).json({ message: "Logged out successfully" });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const getMe = async (
   req: Request,
   res: Response,

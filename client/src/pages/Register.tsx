@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/auth-context";
 import { ApiError } from "../lib/api";
 
 const Register = () => {
@@ -20,7 +20,7 @@ const Register = () => {
     try {
       setSubmitting(true);
       await register(data);
-      navigate("/");
+      void navigate("/");
     } catch (err) {
       if (err instanceof ApiError) {
         const body = err.data as { errors?: { message: string }[] } | undefined;
@@ -59,7 +59,7 @@ const Register = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           <div>
             <label
               htmlFor="name"

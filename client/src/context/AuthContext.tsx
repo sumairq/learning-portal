@@ -1,29 +1,7 @@
-import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient, ApiError } from "../lib/api";
-
-interface User {
-  id: string;
-  email: string;
-  name: string;
-  role: "student" | "instructor";
-}
-
-interface AuthContextType {
-  user: User | null | undefined;
-  isLoading: boolean;
-  isAuthenticated: boolean;
-  login: (credentials: { email: string; password: string }) => Promise<User>;
-  register: (credentials: {
-    name: string;
-    email: string;
-    password: string;
-  }) => Promise<User>;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+import { AuthContext, type User } from "./auth-context";
 
 const AUTH_QUERY_KEY = ["me"];
 
@@ -110,19 +88,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isLoading,
         isAuthenticated: !!user,
         login: loginMutation.mutateAsync,
-        logout: logoutMutation.mutateAsync,
+        logout: logoutMutation.mutate,
         register: registerMutation.mutateAsync,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
 }

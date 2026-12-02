@@ -7,7 +7,6 @@ import authRouter from "./routes/auth.js";
 import courseRouter from "./routes/courses.js";
 import enrollmentsRouter from "./routes/enrollments.js";
 
-import { protect, restrictTo } from "./middleware/auth.js";
 import { CLIENT_URL } from "./config/env.js";
 const app = express();
 

@@ -47,13 +47,13 @@ export async function apiClient<T>(
   const isJson = response.headers
     .get("content-type")
     ?.includes("application/json");
-  const data = isJson ? await response.json() : await response.text();
+  const data: unknown = isJson ? await response.json() : await response.text();
 
   //Throw on 4xx and 5xx responses
   if (!response.ok) {
     const errorMessage =
       (typeof data === "object" && data !== null && "message" in data
-        ? String((data as { message: unknown }).message)
+        ? String(data.message)
         : null) || `Request failed with status ${response.status}`;
 
     throw new ApiError(errorMessage, response.status, data);

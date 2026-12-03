@@ -7,7 +7,6 @@ import authRouter from "./routes/auth.js";
 import courseRouter from "./routes/courses.js";
 import enrollmentsRouter from "./routes/enrollments.js";
 
-import { protect, restrictTo } from "./middleware/auth.js";
 import { CLIENT_URL } from "./config/env.js";
 const app = express();
 
@@ -29,13 +28,6 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.get("/api/me", protect, restrictTo("instructor"), (req, res) => {
-  res.json({
-    status: "ok",
-    message: "You are accessing a protected route, congratulations!",
-    user: req.user,
-  });
-});
 // 404 catcher middleware
 app.use((req, res, _next) => {
   res.status(404).json({

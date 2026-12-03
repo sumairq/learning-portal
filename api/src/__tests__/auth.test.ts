@@ -154,3 +154,33 @@ describe("POST /api/auth/login", () => {
     expect(res1.body).toEqual(res2.body);
   });
 });
+
+describe("GET /api/auth/me", () => {
+  it("Gets the logged in user details and returns 200", async () => {
+    // Create a user
+    const userAgent = request.agent(app);
+    await userAgent.post("/api/auth/register").send({
+      name: "Test User",
+      email: email,
+      password: "password123",
+    });
+
+    const res = await userAgent.get("/api/auth/me");
+
+    // assert
+    const body = res.body as {
+      message: string;
+      user: { email: string; role: string };
+    };
+    expect(res.status).toBe(200);
+    expect(body.user.email).toBe(email);
+    expect(body.user).not.toHaveProperty("password");
+    expect(body.user.role).toBe("student");
+  });
+
+  it("returns 401 without a cookie", async () => {
+    const res = await request(app).get("/api/auth/me");
+    // assert
+    expect(res.status).toBe(401);
+  });
+});

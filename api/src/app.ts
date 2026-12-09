@@ -13,8 +13,8 @@ import { CLIENT_URL } from "./config/env.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const clientBuildPath = path.join(__dirname, "..", "public");
+const currentDir = path.dirname(fileURLToPath(import.meta.url));
+const clientBuildPath = path.join(currentDir, "..", "public");
 const app = express();
 
 app.use(express.json());

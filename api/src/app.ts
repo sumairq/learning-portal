@@ -8,20 +8,27 @@ import courseRouter from "./routes/courses.js";
 import enrollmentsRouter from "./routes/enrollments.js";
 
 import { CLIENT_URL } from "./config/env.js";
+
+//Path Setup
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientBuildPath = path.join(__dirname, "..", "public");
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({ origin: CLIENT_URL, credentials: true }));
+
+if (process.env.NODE_ENV !== "production") {
+  app.use(cors({ origin: CLIENT_URL, credentials: true }));
+}
 // Routes
 
 app.use("/api/auth", authRouter);
 app.use("/api/courses", courseRouter);
 app.use("/api/enrollments", enrollmentsRouter);
 
-app.get("/", (req, res) => {
-  res.send("Hello World");
-});
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
@@ -29,13 +36,17 @@ app.get("/api/health", (req, res) => {
 });
 
 // 404 catcher middleware
-app.use((req, res, _next) => {
+app.use("/api", (req, res, _next) => {
   res.status(404).json({
     status: 404,
-    message: `Cannot ${req.method} ${req.url}`,
+    message: `Cannot ${req.method} ${req.originalUrl}`,
   });
 });
 
+app.use(express.static(clientBuildPath));
+app.get("/*splat", (req, res) => {
+  res.sendFile(path.join(clientBuildPath, "index.html"));
+});
 // global error middleware
 app.use(errorHandler);
 

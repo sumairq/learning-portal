@@ -8,11 +8,6 @@ if (!mongoURI) {
   process.exit(1);
 }
 
-if (!port) {
-  console.error("❌ Error: PORT environment variable is missing.");
-  process.exit(1);
-}
-
 if (!jwtSecret) {
   console.error("❌ Error: JWT_SECRET environment variable is missing.");
   process.exit(1);
@@ -25,4 +20,4 @@ if (!clientURL) {
 export const JWT_SECRET: string = jwtSecret;
 export const CLIENT_URL: string = clientURL;
 export const MONGO_URI: string = mongoURI;
-export const PORT: string = port;
+export const PORT = Number(port) || 5000;

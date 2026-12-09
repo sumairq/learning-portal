@@ -1,9 +1,3 @@
-const BASE_URL = import.meta.env.VITE_API_URL;
-
-if (!BASE_URL) {
-  throw new Error("VITE_API_URL is not set. Add it to client/.env");
-}
-
 export class ApiError extends Error {
   status: number;
   data: unknown;
@@ -20,10 +14,7 @@ export async function apiClient<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  // Ensure clean slash joining between BASE_URL and path
-  const normalizedBase = BASE_URL.replace(/\/$/, "");
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = `${normalizedBase}${normalizedPath}`;
+  const url = path.startsWith("/") ? path : `/${path}`;
 
   const headers = new Headers(options.headers);
 

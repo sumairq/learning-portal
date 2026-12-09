@@ -4,6 +4,8 @@ An e-learning platform built from scratch with the MERN stack and TypeScript.
 Instructors publish courses with lessons, students enrol and track their
 progress through them.
 
+**Live:** https://learning-portal.fly.dev
+
 Built by hand as a portfolio project, with attention to schema design,
 authorisation, and the failure modes that are easy to get wrong.
 
@@ -13,14 +15,15 @@ The API is complete for the core loop and covered by integration tests. The
 client currently handles authentication; course browsing and enrolment screens
 are in progress.
 
-| Area                                    | State        |
-| --------------------------------------- | ------------ |
-| Auth (register, login, logout, session) | Done, tested |
-| Courses (create, list, detail)          | Done, tested |
-| Enrolments (enrol, list, progress)      | Done, tested |
-| Reviews                                 | Not started  |
-| Client: auth screens                    | Done         |
-| Client: course browsing                 | In progress  |
+| Area                                    | State          |
+| --------------------------------------- | -------------- |
+| Auth (register, login, logout, session) | Done, tested   |
+| Courses (create, list, detail)          | Done, tested   |
+| Enrolments (enrol, list, progress)      | Done, tested   |
+| Reviews                                 | Not started    |
+| Client: auth screens                    | Done           |
+| Client: course browsing                 | In progress    |
+| Deployment                              | Live on Fly.io |
 
 ## Stack
 
@@ -28,7 +31,7 @@ are in progress.
 bcrypt
 **Frontend:** React, TypeScript, Vite, TanStack Query, React Router, Tailwind
 **Testing:** Jest, Supertest, mongodb-memory-server
-**Tooling:** ESLint with type-aware rules, Docker, GitHub Actions
+**Tooling:** ESLint with type-aware rules, Docker, GitHub Actions, Fly.io
 
 ## Running it
 
@@ -44,16 +47,17 @@ npm run dev
 # Client, in a second terminal
 cd client
 npm install
-cp .env.example .env      # VITE_API_URL=http://localhost:5000
 npm run dev
 ```
 
-Or run the API in a container:
+The client needs no environment file. It calls the API on relative paths, and
+Vite proxies `/api` to port 5000 in development.
+
+Or build the whole thing as a single container, which is what gets deployed:
 
 ```bash
-cd api
-docker build -t learning-portal-api .
-docker run --env-file .env -p 5000:5000 learning-portal-api
+docker build -t learning-portal .
+docker run --env-file api/.env -p 5000:5000 learning-portal
 ```
 
 ## API
@@ -131,6 +135,23 @@ lives in a TanStack Query cache rather than in component state. A 401 from that
 endpoint is treated as data (`null`, meaning logged out) rather than an error,
 because being logged out is a normal condition and not a failure.
 
+### One origin
+
+The client and API are served from the same Fly app: Express serves the built
+static files and falls through to `index.html` for any path it does not
+recognize as an API route.
+
+The alternative was a static host for the client and a separate API, which is
+the more common shape. It breaks the cookie. Browsers decide same-site by
+registrable domain, and PaaS domains like `fly.dev` and `pages.dev` are on the
+Public Suffix List precisely so one tenant's cookies cannot reach another's.
+Two apps under the same provider are still cross-site, so a `sameSite: lax`
+cookie would never be sent.
+
+Fixing that means `sameSite: none`, which gives back the CSRF protection that
+motivated the cookie choice in the first place. Collapsing to one origin keeps
+it instead, and removes CORS entirely rather than configuring it.
+
 ### Two denormalisations, pointing opposite ways
 
 `amountPaid` is copied onto the enrolment at the moment of enrolling. An
@@ -206,4 +227,3 @@ Nothing in the normal loop runs the compiler.
 - An endpoint for creating instructors. Registration deliberately strips `role`,
   so instructors currently have to be seeded directly
 - Video hosting. Lessons store a URL; for production we will have S3 with pre-signed URLs
-- Deployment

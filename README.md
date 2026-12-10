@@ -5,6 +5,7 @@ Instructors publish courses with lessons, students enrol and track their
 progress through them.
 
 **Live:** https://learning-portal.fly.dev
+Demo student: `ayesha.student@example.com` / `password123`
 
 Built by hand as a portfolio project, with attention to schema design,
 authorisation, and the failure modes that are easy to get wrong.
@@ -59,6 +60,30 @@ Or build the whole thing as a single container, which is what gets deployed:
 docker build -t learning-portal .
 docker run --env-file api/.env -p 5000:5000 learning-portal
 ```
+
+## Seeding
+
+```bash
+cd api
+SEED_TARGET=learning-portal-dev npm run seed
+```
+
+The script wipes `users`, `courses` and `enrollments` before inserting,
+which makes a misdirected run destructive. It reads the connected
+database name and refuses unless `SEED_TARGET` matches. With the
+variable unset it refuses outright, so a run from the wrong shell fails.
+
+Instructors are seeded directly: registration strips `role` from the
+request body by design, so there is no API path to creating one.
+
+Their password is generated at run time and printed once to the
+terminal. It is not committed, not stored in an environment variable
+and not held anywhere else, because nothing in the demo requires
+logging in as an instructor. An instructor can create courses, so a
+password sitting in this repository would let anyone add courses to the
+live site. If the printed value is lost, re-seed.
+
+The student password is hardcoded and published above.
 
 ## API
 

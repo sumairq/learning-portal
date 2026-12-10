@@ -11,7 +11,8 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "seed": "tsx src/scripts/seed.ts"
   },
   "dependencies": {
     "@types/bcryptjs": "^2.4.6",

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient, ApiError } from "../lib/api";
-import { AuthContext, type User } from "./auth-context";
+import { AuthContext } from "./auth-context";
+import type { User } from "../types/user";
 
 const AUTH_QUERY_KEY = ["me"];
 

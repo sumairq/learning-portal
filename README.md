@@ -23,7 +23,7 @@ are in progress.
 | Enrolments (enrol, list, progress)      | Done, tested   |
 | Reviews                                 | Not started    |
 | Client: auth screens                    | Done           |
-| Client: course browsing                 | In progress    |
+| Client: course browsing                 | Done           |
 | Deployment                              | Live on Fly.io |
 
 ## Stack

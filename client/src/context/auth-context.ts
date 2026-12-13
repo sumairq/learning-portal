@@ -1,11 +1,5 @@
 import { createContext, useContext } from "react";
-
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-  role: "student" | "instructor";
-}
+import type { User } from "../types/user";
 
 export interface AuthContextType {
   user: User | null | undefined;

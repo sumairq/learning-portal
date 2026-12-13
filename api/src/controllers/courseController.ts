@@ -51,7 +51,11 @@ export const getCourses = async (
     const filter: Record<string, unknown> = {};
     if (category) filter.category = category;
     const [courses, total] = await Promise.all([
-      Course.find(filter).sort({ createdAt: -1 }).skip(skip).limit(parsedLimit),
+      Course.find(filter)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(parsedLimit)
+        .select("-lessons"),
       Course.countDocuments(filter),
     ]);
     res.json({

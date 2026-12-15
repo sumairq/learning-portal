@@ -1,4 +1,4 @@
-export interface Course {
+export interface CourseSummary {
   _id: string;
   title: string;
   description: string;
@@ -9,7 +9,7 @@ export interface Course {
 }
 
 export interface CoursesResponse {
-  courses: Course[];
+  courses: CourseSummary[];
   page: number;
   totalPages: number;
   total: number;

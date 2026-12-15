@@ -1,6 +1,6 @@
-import type { Course } from "../types/course";
+import type { CourseSummary } from "../types/course";
 
-const categoryStyles: Record<Course["category"], string> = {
+const categoryStyles: Record<CourseSummary["category"], string> = {
   programming: "bg-indigo-50 text-indigo-800",
   design: "bg-rose-50 text-rose-800",
   business: "bg-amber-50 text-amber-800",
@@ -21,7 +21,7 @@ const formatPrice = (price: number) => {
   }
 };
 
-const CourseCard = ({ course }: { course: Course }) => {
+const CourseCard = ({ course }: { course: CourseSummary }) => {
   return (
     <article className="flex flex-col h-full gap-2 border border-gray-200 shadow-sm p-5 rounded-md bg-white">
       <div className="flex justify-between gap-4">

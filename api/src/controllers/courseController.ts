@@ -76,12 +76,17 @@ export const getCourse = async (
   next: NextFunction,
 ) => {
   try {
-    const course = await Course.findById(req.params.id);
+    const course = await Course.findById(req.params.id).populate(
+      "instructorId",
+      "name",
+    );
     if (!course) {
       return res.status(404).json({ message: "Course not found" });
     }
+    const { instructorId, ...rest } = course.toObject();
     return res.json({
-      course,
+      // reshaping the response so the client receives instructor not instructorId for correctness.
+      course: { ...rest, instructor: instructorId },
     });
   } catch (error) {
     next(error);

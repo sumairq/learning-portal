@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "../lib/api";
-import type { CoursesResponse } from "../types/course";
+import type { CourseListResponse } from "../types/course";
 
 const getCourses = () => {
-  return apiClient<CoursesResponse>("/api/courses");
+  return apiClient<CourseListResponse>("/api/courses");
 };
 
 export const useCourses = () => {

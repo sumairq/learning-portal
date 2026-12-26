@@ -77,8 +77,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: () => {
       // Set user to null and clear all sensitive cached queries
-      queryClient.setQueryData(AUTH_QUERY_KEY, null);
       queryClient.clear();
+      queryClient.setQueryData(AUTH_QUERY_KEY, null);
     },
   });
 

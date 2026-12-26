@@ -1,6 +1,9 @@
 import { Outlet, Link } from "react-router-dom";
+import { useAuth } from "../context/auth-context";
 
 export default function Layout() {
+  const { user, logout, isAuthenticated, isLoading } = useAuth();
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Shared Header / Navbar */}
@@ -22,12 +25,33 @@ export default function Layout() {
             >
               About
             </Link>
-            <Link
-              to="/login"
-              className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md transition-colors"
-            >
-              Login
-            </Link>
+
+            {isLoading ? (
+              /* Same padding & rounded corners as the button, with invisible text to lock exact dimensions */
+              <div
+                aria-hidden="true"
+                className="bg-slate-700 motion-safe:animate-pulse px-4 py-2 rounded-md text-transparent select-none"
+              >
+                Login
+              </div>
+            ) : isAuthenticated ? (
+              <div className="flex items-center gap-4">
+                <span className="text-slate-300">Hi, {user?.name}</span>
+                <button
+                  className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md transition-colors"
+                  onClick={logout}
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md transition-colors"
+              >
+                Login
+              </Link>
+            )}
           </div>
         </nav>
       </header>
